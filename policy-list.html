@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyAI – Policy List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="sidebar-container"></div>
+
+  <div class="ma">
+    <div id="header-container"></div>
+
+    <div class="con">
+      <div class="brc">
+        <span class="bc" onclick="navigate('index.html')">⊞ Dashboard</span>
+        <span class="sep">/</span>
+        <span class="cur" id="brcBatch">—</span>
+      </div>
+
+      <!-- Batch Summary Panel -->
+      <div class="panel" style="margin-bottom:18px;">
+        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+          <div><div class="slbl">Batch ID</div><div class="mono" style="font-size:15px;font-weight:600;color:var(--ac2);" id="bDetailId">—</div></div>
+          <div><div class="slbl">Date</div><div style="font-size:14px;font-weight:600;" id="bDetailDate">—</div></div>
+          <div><div class="slbl">Total Policies</div><div style="font-size:14px;font-weight:600;" id="bDetailTotal">—</div></div>
+          <div><div class="slbl">Processed</div><div style="font-size:14px;font-weight:600;color:var(--gn);" id="bDetailDone">—</div></div>
+          <div style="flex:1;min-width:160px;">
+            <div class="slbl">Progress</div>
+            <div style="height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:6px;">
+              <div class="bpfil" id="bDetailProg" style="width:0%"></div>
+            </div>
+          </div>
+          <span class="badge" id="bDetailSt">—</span>
+        </div>
+      </div>
+
+      <!-- Policy Table -->
+      <div class="tw">
+        <div class="th"><div class="ttl">Policies in Batch</div></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Policy #</th><th>Customer</th><th>Type</th>
+              <th>Sold Date</th><th>Docs</th><th>AI Status</th>
+              <th>Checklist</th><th>Validation</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="policyTb"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/policy-list.js"></script>
+  <script>
+    initPage('n-s2');
+    loadPolicyList();
+  </script>
+</body>
+</html>

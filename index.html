@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyAI – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Sidebar injected here -->
+  <div id="sidebar-container"></div>
+
+  <div class="ma">
+    <!-- Header injected here -->
+    <div id="header-container"></div>
+
+    <div class="con">
+      <div class="brc">
+        <span class="cur">⊞ Dashboard</span>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="sgrid">
+        <div class="sc cb"><div class="sico">📦</div><div class="slbl">Total Batches</div><div class="sval">12</div><div class="ssub">All time</div></div>
+        <div class="sc cy"><div class="sico">⏳</div><div class="slbl">In Progress</div><div class="sval">3</div><div class="ssub">Being processed</div></div>
+        <div class="sc cg"><div class="sico">✓</div><div class="slbl">Completed</div><div class="sval">8</div><div class="ssub">All policies done</div></div>
+        <div class="sc cr"><div class="sico">⚠</div><div class="slbl">Needs Attention</div><div class="sval">1</div><div class="ssub">Issues found</div></div>
+      </div>
+
+      <!-- Batch List -->
+      <div class="panel">
+        <div class="ptl">Recent Batches</div>
+        <div id="batchList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script>
+    initPage('n-dashboard');
+    renderBatches();
+  </script>
+</body>
+</html>
